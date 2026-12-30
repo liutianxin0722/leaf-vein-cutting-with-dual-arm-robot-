@@ -93,15 +93,9 @@ Verified environment:
 - Python 3.8.16
 - MuJoCo Python package 2.3.7
 - Collection, training and inference can be performed on CPU; GPU training requires an NVIDIA GPU, a compatible driver and a CUDA-enabled PyTorch build.
+- Other packages please see requirements.txt
 
-Install Git and Miniconda/Anaconda first, clone the repository and enter the repository root. Replace the placeholders in the commands with your GitHub username and repository name after uploading; if the source code is already on the local machine, simply enter the project directory.
 
-```powershell
-git clone https://github.com/<YOUR_ACCOUNT>/<YOUR_REPOSITORY>.git
-cd <YOUR_REPOSITORY>
-```
-
-All of the following commands should be executed from the repository root. The examples use Conda; if you use another environment manager, make sure the `python` command points to the same Python 3.8 environment.
 
 ### 1. Create the environment
 
