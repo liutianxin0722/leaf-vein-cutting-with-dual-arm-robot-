@@ -6,13 +6,7 @@ This project uses MuJoCo to simulate dual robotic arms collaboratively processin
 
 ## Action Demonstration
 
-A video is provided with the repository: [Dual-arm motion along the tobacco leaf main vein (MP4)](./main%20vein%20cut%20with%20dual-arm%20robot.mp4).
-
-<video src="./main%20vein%20cut%20with%20dual-arm%20robot.mp4" controls width="720">
-  Your browser cannot embed the video. Please use the MP4 link above.
-</video>
-
-When uploading to GitHub, please commit the MP4 file together with the README, keeping the filename and relative path unchanged.
+https://github.com/user-attachments/assets/cf297891-e118-495e-8abe-176329a8bbb6
 
 ## Project Structure
 
