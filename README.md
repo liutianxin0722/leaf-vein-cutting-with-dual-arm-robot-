@@ -1,8 +1,9 @@
 # Dual-Arm Collaborative Tobacco Leaf Main Vein Cutting Simulation and ACT Imitation Learning
 
+Scoring the main veins of tobacco leaves to accelerate dehydration is a crucial step in the tobacco processing workflow. This project employs two robotic arms, working in coordination and utilizing the ACT (Action Chunking with Transformers) imitation learning method, to perform the task of scoring tobacco leaf veins.
+
 This project uses MuJoCo to simulate dual robotic arms collaboratively processing a tobacco leaf: robot0 uses a press plate to fix the leaf, while robot1 uses a knife to follow the main vein trajectory. The repository provides scripts for expert data collection, training of an image-free ACT (Action Chunking with Transformers) policy, policy inference, and simulation evaluation.
 
-> This is a MuJoCo simulation project. The leaf and main vein in the current scene are collision geometries and do **not** simulate real material topology changes after being cut by the knife. In inference results, `success` uses a 1 cm near-contact tolerance; `strict_success` retains the actual contact forces and the original strict threshold criteria. Please interpret evaluation results together with `*_contact_fraction` (actual contact) and `*_proximity_fraction` (near-contact by distance).
 
 ## Action Demonstration
 
@@ -12,25 +13,25 @@ https://github.com/user-attachments/assets/cf297891-e118-495e-8abe-176329a8bbb6
 
 ```
 base_robot/
-|-- scene.xml                         MuJoCo scene, dual UR5e, leaf and tools
-|-- assets/                           Mesh assets for UR5e and grippers
+|-- scene.xml                          MuJoCo scene, dual UR5e, leaf and tools
+|-- assets/                            Mesh assets for UR5e and grippers
 
 act_tobacco_leaf/
-|-- dataset.py                        HDF5 validation, episode splitting, normalization and DataLoader
-|-- model.py                          Transformer/CVAE ACT model core
-|-- policy.py                         Training loss, optimizer and model interface wrapper
-|-- position_encoding.py              Positional encoding used by the Transformer
-|-- train.py                          Training entry point, validation, checkpoints and loss curves
-|-- test_pipeline.py                  Regression tests for data/training/inference contracts
-|-- __init__.py                       Python package marker
+|-- dataset.py                         HDF5 validation, episode splitting, normalization and DataLoader
+|-- model.py                           Transformer/CVAE ACT model core
+|-- policy.py                          Training loss, optimizer and model interface wrapper
+|-- position_encoding.py               Positional encoding used by the Transformer
+|-- train.py                           Training entry point, validation, checkpoints and loss curves
+|-- test_pipeline.py                   Regression tests for data/training/inference contracts
+|-- __init__.py                        Python package marker
 
-record_tobacco_episodes.py            Scripted expert, demonstration collection and HDF5 writing
-test_tobacco_model.py                 Scene loading, kinematics/control helpers and expert demonstration
-infer.py                              ACT checkpoint loading, closed-loop inference and evaluation
-tobacco_leaf_dataset_v2/              Collected dataset (HDF5 demonstration episodes)
-checkpoints/tobacco_act/              Trained weights, config, normalization statistics and training logs
-main vein cut with dual-arm robot.mp4 Dual-arm action demonstration video
-requirements.txt                      Python dependency versions
+record_tobacco_episodes.py             Scripted expert, demonstration collection and HDF5 writing
+test_tobacco_model.py                  Scene loading, kinematics/control helpers and expert demonstration
+infer.py                               ACT checkpoint loading, closed-loop inference and evaluation
+tobacco_leaf_dataset_v2/               Collected dataset (HDF5 demonstration episodes)
+checkpoints/tobacco_act/               Trained weights, config, normalization statistics and training logs
+main vein cut with dual-arm robot.mp4  Dual-arm action demonstration video
+requirements.txt                       Python dependency versions
 ```
 
 Collected data is saved in HDF5 format containing states, targets, actions and contact information. The project does **not** collect camera images. The ACT policy predicts a chunk of joint-position actions from the current task observation in one forward pass; during inference the predicted actions are sent directly to a position servo controller.
